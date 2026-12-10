@@ -2,7 +2,7 @@
 
 A practical, source-linked newsletter about using AI well and getting better at agentic software development.
 
-**Read the latest issue and browse the archive:** [bobbygrdn.github.io/AI-and-Agentic-Development-Newsletter](https://bobbygrdn.github.io/AI-and-Agentic-Development-Newsletter/)
+**Read the latest issue and browse the archive:** [newsletter.bobbygrdn.com](https://newsletter.bobbygrdn.com/)
 
 ## What to expect
 
