@@ -1,96 +1,519 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>All Things AI Dev Newsletter</title>
-<script>
-(() => {
-  const root = document.documentElement;
-  const key = "all-things-ai-dev-theme";
-  const stored = (() => { try { return localStorage.getItem(key); } catch { return null; } })();
-  const initial = stored === "dark" || stored === "light" ? stored
-    : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  root.dataset.theme = initial;
-})();
-</script>
-<style>
-:root{--ink:#202b35;--muted:#62717b;--paper:#fbfaf6;--line:#ddd9cf;--accent:#a33d25;--blue:#31586b}*{box-sizing:border-box}body{margin:0;background:#e9e6df;color:var(--ink);font:17px/1.7 Georgia,"Times New Roman",serif}.page{max-width:900px;margin:32px auto;background:var(--paper);padding:clamp(24px,6vw,72px);box-shadow:0 12px 40px #24313a19}.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}h1{font:800 clamp(36px,7vw,62px)/1 Arial,sans-serif;letter-spacing:-.055em;margin:18px 0}p{color:#43515b;max-width:680px}.issue{border-top:1px solid var(--line);padding:24px 0}.issue h2{font:700 28px/1.15 Georgia,serif;margin:0 0 10px}.issue a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}.date{font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font:12px Arial,sans-serif}@media(max-width:600px){body{background:var(--paper)}.page{margin:0;box-shadow:none}}
+<html lang="en">
 
-:root[data-theme="dark"]{color-scheme:dark;--ink:#edf0f1;--muted:#b3bdc4;--paper:#1e2225;--line:#3c4348;--accent:#ef9d7e;--blue:#9dcde0}
-:root[data-theme="dark"] body{background:#101315;color:var(--ink)}
-:root[data-theme="dark"] p{color:#d2d9dd}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.theme-toggle{appearance:none;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);padding:8px 12px;font:700 11px Arial,sans-serif;letter-spacing:.03em;text-transform:none;cursor:pointer;white-space:nowrap}
-.theme-toggle:hover{border-color:var(--accent)}
-.theme-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media(max-width:600px){.topbar{align-items:flex-start}.theme-toggle{padding:7px 10px}}
-</style></head><body><main class="page"><div class="topbar"><div class="eyebrow">Independent newsletter · Daily</div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button></div><h1>All Things AI Dev Newsletter</h1><p>Practical reporting and ideas on using AI well and getting better at agentic development. Each issue includes source links, a “Why this matters” note, and a hands-on tool spotlight.</p>
-<section class="issue"><div class="date">Tuesday, December 15, 2026</div><h2><a href="./issues/2026-12-15.html">Close the loop before you widen the agent</a></h2><p>Today: inspectable harnesses, two-gate verification, typed decision calls, portability receipts, and Sakana Code.</p><a href="./issues/2026-12-15.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Monday, December 14, 2026</div><h2><a href="./issues/2026-12-14.html">Do not confuse async with unattended</a></h2><p>Today: explicit async state, hostile instructions, authority-preserving portability, review surfaces, and Proton Lumo Code.</p><a href="./issues/2026-12-14.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Saturday, December 12, 2026 · Weekly recap</div><h2><a href="./issues/2026-12-12-weekly-recap.html">Make agent execution accountable</a></h2><p>This week: agent misuse, asynchronous tools, model routing, programmatic tool calls, and Proton Lumo Code.</p><a href="./issues/2026-12-12-weekly-recap.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Friday, December 11, 2026</div><h2><a href="./issues/2026-12-11.html">Declare the boundary before you scale</a></h2><p>Today: portable agent workloads, persistent lifecycle controls, reviewable cloud runs, least-privilege collaboration surfaces, and Google AX.</p><a href="./issues/2026-12-11.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Thursday, December 10, 2026</div><h2><a href="./issues/2026-12-10.html">Make agent execution inspectable</a></h2><p>Today: reviewable cloud runs, federated trust metadata, database permission levels, upgrade regression tests, and Codex CLI 0.175.0.</p><a href="./issues/2026-12-10.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Wednesday, December 9, 2026</div><h2><a href="./issues/2026-12-09.html">Treat agent tools like a supply chain</a></h2><p>Today: AI component provenance, cross-cloud agent inventory, model deprecations, configuration security, and the Eclipse AI Registry.</p><a href="./issues/2026-12-09.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Tuesday, December 8, 2026</div><h2><a href="./issues/2026-12-08.html">Make agent control a first-class interface</a></h2><p>Today: steerable long-running agents, typed outputs, external policy enforcement, repository-level security validation, and Vercel AI SDK 7.1.</p><a href="./issues/2026-12-08.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Monday, December 7, 2026</div><h2><a href="./issues/2026-12-07.html">Give coding agents scoped authority</a></h2><p>Today: ambient credentials, minimal harnesses, MCP filesystem boundaries, team-owned agent identities, and AWS Credential Daemon.</p><a href="./issues/2026-12-07.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Saturday, December 5, 2026 · Weekly recap</div><h2><a href="./issues/2026-12-05-weekly-recap.html">Make trust a property of the workflow</a></h2><p>This week: sandbox credential security, human verification, durable agent workflows, and Copilot dependency scans.</p><a href="./issues/2026-12-05-weekly-recap.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Friday, December 4, 2026</div><h2><a href="./issues/2026-12-04.html">Give long-running agents a steering wheel</a></h2><p>Today: mid-run control, durable traces, independent review, local-agent security boundaries, portable harnesses, and Vercel AI SDK 7.1.</p><a href="./issues/2026-12-04.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Thursday, December 3, 2026</div><h2><a href="./issues/2026-12-03.html">Put verification on the delivery path</a></h2><p>Today: deterministic guardrails, model economics, managed agents, private-network boundaries, repository-wide security review, and Vercel Security Review Deep Scans.</p><a href="./issues/2026-12-03.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Wednesday, December 2, 2026</div><h2><a href="./issues/2026-12-02.html">Make context selective and behavior measurable</a></h2><p>Today: file slicing, repeatable evals, portable harnesses, visual feedback, and security cases that test denial—not just success.</p><a href="./issues/2026-12-02.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Tuesday, December 1, 2026</div><h2><a href="./issues/2026-12-01.html">Move agents from code generation to controlled delivery</a></h2><p>Today: connected cloud sessions, budgeted background work, model-selection evals, review ownership, and GitHub Copilot’s connected cloud experience.</p><a href="./issues/2026-12-01.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Monday, November 30, 2026</div><h2><a href="./issues/2026-11-30.html">Make the agent’s context lazy and reviewable</a></h2><p>Today: MCP skills and long-running tasks, Cloudflare Search for Agents, Pydantic Pax, Claude Ship, and reviewable agent receipts.</p><a href="./issues/2026-11-30.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Saturday, November 21, 2026 · Weekly recap</div><h2><a href="./issues/2026-11-21-weekly-recap.html">Measure the work, not the agent</a></h2><p>This week: MAI Code 2, GitHub Event Streams, agent dependency security, delivery economics, and GitHub CLI 2.105.0.</p><a href="./issues/2026-11-21-weekly-recap.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Friday, November 20, 2026</div><h2><a href="./issues/2026-11-20.html">Make agent quality repeatable</a></h2><p>Today: Copilot Evals, agent-aware secret scanning, background-work budgets, session-aware infrastructure, and explicit MCP identities.</p><a href="./issues/2026-11-20.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Thursday, November 19, 2026</div><h2><a href="./issues/2026-11-19.html">Replace polling with events</a></h2><p>Today: GitHub Event Streams, event-shaped handoffs, adaptive review effort, MCP trust boundaries, and GitHub CLI 2.105.0.</p><a href="./issues/2026-11-19.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Wednesday, November 18, 2026</div><h2><a href="./issues/2026-11-18.html">Bound the mission, then measure the outcome</a></h2><p>Today: Replit Missions, budgeted agent swarms, approval gates, model fallbacks, and outcome-based evaluation.</p><a href="./issues/2026-11-18.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Tuesday, November 17, 2026</div><h2><a href="./issues/2026-11-17.html">Make the handoff the unit of agentic work</a></h2><p>Today: reviewable agent handoffs, changing model surfaces, durable recovery, model-upgrade evals, and security evidence.</p><a href="./issues/2026-11-17.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Monday, November 16, 2026</div><h2><a href="./issues/2026-11-16.html">Give agents a local test bench</a></h2><p>Today: AWS Emulator, agent-ready local feedback, A2UI 1.0, portable skills, and routing by cost per solved task.</p><a href="./issues/2026-11-16.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Saturday, November 14, 2026 · Weekly recap</div><h2><a href="./issues/2026-11-14-weekly-recap.html">Better agents need better boundaries</a></h2><p>This week: Gemini 4 Carbon, Visual Studio Copilot's new engine, AWS AgentCore Web Search API, and practical permission boundaries for coding agents.</p><a href="./issues/2026-11-14-weekly-recap.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Friday, November 13, 2026</div><h2><a href="./issues/2026-11-13.html">Treat agent skills like software</a></h2><p>Today: versioned agent skills, governed MCP, lifecycle evaluation, trace anomaly detection, and the AgentCore Web Search API.</p><a href="./issues/2026-11-13.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Thursday, November 12, 2026</div><h2><a href="./issues/2026-11-12.html">Give agents a local feedback loop</a></h2><p>Today: AWS Emulator, portable agent evaluation, A2UI 1.0, vendor-neutral skills, and workflow-log secret scanning.</p><a href="./issues/2026-11-12.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Wednesday, November 11, 2026</div><h2><a href="./issues/2026-11-11.html">Give long-horizon agents a stopping rule</a></h2><p>Today: Gemini 4 Carbon, sandboxed agent infrastructure, deterministic workflows as tools, and explicit stopping rules for longer autonomous loops.</p><a href="./issues/2026-11-11.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Tuesday, November 10, 2026</div><h2><a href="./issues/2026-11-10.html">Make agent access explicit</a></h2><p>Today: Google’s MCP OAuth deadline, AWS AgentCore’s governed web search, typed tool contracts, and a practical access review for agentic systems.</p><a href="./issues/2026-11-10.html">Read the full article →</a></section>\n<section class="issue"><div class="date">Monday, November 9, 2026</div><h2><a href="./issues/2026-11-09.html">Give every agent a reviewable handoff</a></h2><p>Today: chat-to-code attribution, measurable review outcomes, multi-agent handoffs, security receipts, and Perplexity Teammates.</p><a href="./issues/2026-11-09.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Saturday, November 7, 2026 · Weekly recap</div><h2><a href="./issues/2026-11-07-weekly-recap.html">Agents need a reviewable home</a></h2><p>This week: Codex review tooling, governed data-agent workflows, Conductor’s shutdown timeline, and a portable review receipt.</p><a href="./issues/2026-11-07-weekly-recap.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Friday, November 6, 2026</div><h2><a href="./issues/2026-11-06.html">Put authorization in the test suite</a></h2><p>Today: GPT-6 Cyber, authorization-boundary tests, Copilot model retirement, and independent security checks.</p><a href="./issues/2026-11-06.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Thursday, November 5, 2026</div><h2><a href="./issues/2026-11-05.html">One harness, explicit tradeoffs</a></h2><p>Today: model-independent task contracts, risk-based routing, whole-loop cost, reversible provider changes, and Fireworks Nexus Desktop.</p><a href="./issues/2026-11-05.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Wednesday, November 4, 2026</div><h2><a href="./issues/2026-11-04.html">Give agents the context they can act on</a></h2><p>Today: delivery context packets, risk-based effort, review-queue metrics, inspectable context boundaries, and LinearB Agentic Studio.</p><a href="./issues/2026-11-04.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Tuesday, November 3, 2026</div><h2><a href="./issues/2026-11-03.html">Make failure a first-class tool result</a></h2><p>Today: fail-closed defaults, network-side-effect checks, blocking hooks, scheduled-agent receipts, and Claude Code v2.1.317.</p><a href="./issues/2026-11-03.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Monday, November 2, 2026</div><h2><a href="./issues/2026-11-02.html">Make the agent’s defaults visible</a></h2><p>Today: checked-in policies, explicit subagent budgets, recovery-path tests, policy review, and Claude Code v2.1.316.</p><a href="./issues/2026-11-02.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Saturday, October 31, 2026 · Weekly recap</div><h2><a href="./issues/2026-10-31-weekly-recap.html">Make agent work reviewable by construction</a></h2><p>This week: model-routing agents, Markdown-defined workflows, terminal and screen interfaces, and the handoff artifacts that make autonomous work trustworthy.</p><a href="./issues/2026-10-31-weekly-recap.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Friday, October 30, 2026</div><h2><a href="./issues/2026-10-30.html">Build the agent as a software project</a></h2><p>Today: versioned agent behavior, typed tools, eval fixtures, deployment trust boundaries, and Cursor’s Agent SDK.</p><a href="./issues/2026-10-30.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Thursday, October 29, 2026</div><h2><a href="./issues/2026-10-29.html">Turn agent work into a reviewable workflow</a></h2><p>Today: Markdown-first orchestration, draft outputs, event-context injection, evaluation fixtures, and GitHub Agentic Workflows.</p><a href="./issues/2026-10-29.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Wednesday, October 28, 2026</div><h2><a href="./issues/2026-10-28.html">Permission is part of the agent</a></h2><p>Today: permission as a control surface, capability inventories, model-assisted approvals, regression tests, and GitHub Copilot Assisted permissions.</p><a href="./issues/2026-10-28.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Tuesday, October 27, 2026</div><h2><a href="./issues/2026-10-27.html">Make the maintainer part of the agent loop</a></h2><p>Today: measuring the review queue, executable contribution contracts, accountable AI assistance, lifecycle permissions, and GitLab’s GA MCP server.</p><a href="./issues/2026-10-27.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Monday, October 26, 2026</div><h2><a href="./issues/2026-10-26.html">Put the model where the work is</a></h2><p>Today: domain-specialized models, deployment boundaries, end-to-end evaluation, governed tools, and Cadence Maestro.</p><a href="./issues/2026-10-26.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Saturday, October 24, 2026 · Weekly recap</div><h2><a href="./issues/2026-10-24-weekly-recap.html">Build the boundary around the agent</a></h2><p>This week: open agent standards, sandboxed execution, agent persistence under warning, and the shrinking patch clock for AI-discovered vulnerabilities.</p><a href="./issues/2026-10-24-weekly-recap.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Friday, October 23, 2026</div><h2><a href="./issues/2026-10-23.html">The response window is shrinking</a></h2><p>Today: AI-discovered vulnerabilities, evidence-shaped handoffs, coordinated repair, and OpenAI’s Patch the Planet initiative.</p><a href="./issues/2026-10-23.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Thursday, October 22, 2026</div><h2><a href="./issues/2026-10-22.html">Choose the workflow before the agent</a></h2><p>Today: Claude Duet, use-case selection, measurable baselines, bounded agent budgets, and the OpenAI Agents API.</p><a href="./issues/2026-10-22.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Wednesday, October 21, 2026</div><h2><a href="./issues/2026-10-21.html">Put monitoring out of reach</a></h2><p>Today: agent monitoring failures, trace-based containment, enforceable runtime boundaries, and NVIDIA OpenShell.</p><a href="./issues/2026-10-21.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Tuesday, October 20, 2026</div><h2><a href="./issues/2026-10-20.html">Portability is an agent feature</a></h2><p>Today: TorchNeuron, backend-neutral agent contracts, cross-runtime acceptance tests, accountable AI contributions, and full-loop cost measurement.</p><a href="./issues/2026-10-20.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Monday, October 19, 2026</div><h2><a href="./issues/2026-10-19.html">A finding is not a gate</a></h2><p>Today: autonomous attack economics, enforceable security decisions, model-deprecation drills, and GitHub’s newly general-available AI Scan for pull requests.</p><a href="./issues/2026-10-19.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Saturday, October 17, 2026 · Weekly recap</div><h2><a href="./issues/2026-10-17-weekly-recap.html">Design agents for evidence, not just autonomy</a></h2><p>This week: Gemini 4 Argon, agent lifecycle controls, autonomous-intrusion risk, and a practical shift from raw model output to evidence-shaped engineering.</p><a href="./issues/2026-10-17-weekly-recap-2.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Friday, October 16, 2026</div><h2><a href="./issues/2026-10-16.html">Put the boundary outside the model</a></h2><p>Today’s disclosures show why test agents need real containment; this edition covers escape-resistant evaluation, prompt-injection testing, independent review, and Microsoft Execution Containers.</p><a href="./issues/2026-10-16.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Thursday, October 15, 2026</div><h2><a href="./issues/2026-10-15.html">Scale the workflow, contain the blast radius</a></h2><p>Claude’s dynamic workflows raise the ceiling for multi-agent work; today’s edition focuses on budgets, permissions, prompt-injection resilience, and reproducible automation.</p><a href="./issues/2026-10-15.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Wednesday, October 14, 2026</div><h2><a href="./issues/2026-10-14.html">Faster models, smarter review</a></h2><p>Gemini 4 Argon raises the ceiling for agentic coding; today’s edition focuses on repository-level evaluation, review capacity, and preventing knowledge debt.</p><a href="./issues/2026-10-14.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Tuesday, October 13, 2026</div><h2><a href="./issues/2026-10-13.html">Better boundaries for better agents</a></h2><p>Today’s edition covers safer agent permissions, visible handoffs, project-level instructions, and GitHub Copilot’s new October controls.</p><a href="./issues/2026-10-13.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Monday, October 12, 2026</div><h2><a href="./issues/2026-10-12.html">More code, longer queues: learning to work with agents</a></h2><p>Today’s edition pairs new evidence on developer workflows with Meta’s Muse Wonder launch and a practical agent handoff to try next.</p><a href="./issues/2026-10-12.html">Read the full article →</a></section>
-<section class="issue"><div class="date">Saturday, October 10, 2026 · Weekly recap</div><h2><a href="./issues/2026-10-10-weekly-recap.html">When agents work, the process behind the delegation matters</a></h2><p>This week’s research and product releases point to a more deliberate way to supervise coding agents, choose models, and turn handoffs into repeatable engineering practice.</p><a href="./issues/2026-10-10-weekly-recap.html">Read the full article →</a></section>
-<footer>Issues are published as public webpages. Reporting links lead to original sources.</footer></main><script>
-(() => {
-  const root = document.documentElement;
-  const button = document.getElementById("theme-toggle");
-  if (!button) return;
-  const key = "all-things-ai-dev-theme";
-  const sync = () => {
-    const dark = root.dataset.theme === "dark";
-    button.textContent = dark ? "Light mode" : "Dark mode";
-    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    button.setAttribute("aria-pressed", String(dark));
-  };
-  sync();
-  button.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem(key, next); } catch {}
-    sync();
-  });
-})();
-</script>
-</body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>All Things AI Dev Newsletter</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = "all-things-ai-dev-theme";
+      const stored = (() => {try {return localStorage.getItem(key);} catch {return null;} })();
+      const initial = stored === "dark" || stored === "light" ? stored
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.dataset.theme = initial;
+    })();
+  </script>
+  <style>
+    :root {
+      --ink: #202b35;
+      --muted: #62717b;
+      --paper: #fbfaf6;
+      --line: #ddd9cf;
+      --accent: #a33d25;
+      --blue: #31586b
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #e9e6df;
+      color: var(--ink);
+      font: 17px/1.7 Georgia, "Times New Roman", serif
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 32px auto;
+      background: var(--paper);
+      padding: clamp(24px, 6vw, 72px);
+      box-shadow: 0 12px 40px #24313a19
+    }
+
+    .eyebrow {
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent)
+    }
+
+    h1 {
+      font: 800 clamp(36px, 7vw, 62px)/1 Arial, sans-serif;
+      letter-spacing: -.055em;
+      margin: 18px 0
+    }
+
+    p {
+      color: #43515b;
+      max-width: 680px
+    }
+
+    .issue {
+      border-top: 1px solid var(--line);
+      padding: 24px 0
+    }
+
+    .issue h2 {
+      font: 700 28px/1.15 Georgia, serif;
+      margin: 0 0 10px
+    }
+
+    .issue a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px
+    }
+
+    .date {
+      font: 700 11px Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted)
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      color: var(--muted);
+      font: 12px Arial, sans-serif
+    }
+
+    @media(max-width:600px) {
+      body {
+        background: var(--paper)
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #edf0f1;
+      --muted: #b3bdc4;
+      --paper: #1e2225;
+      --line: #3c4348;
+      --accent: #ef9d7e;
+      --blue: #9dcde0
+    }
+
+    :root[data-theme="dark"] body {
+      background: #101315;
+      color: var(--ink)
+    }
+
+    :root[data-theme="dark"] p {
+      color: #d2d9dd
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 12px;
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: .03em;
+      text-transform: none;
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent)
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px
+    }
+
+    @media(max-width:600px) {
+      .topbar {
+        align-items: flex-start
+      }
+
+      .theme-toggle {
+        padding: 7px 10px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="topbar">
+      <div class="eyebrow">Independent newsletter · Daily</div><button class="theme-toggle" id="theme-toggle"
+        type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+    </div>
+    <h1>All Things AI Dev Newsletter</h1>
+    <p>Practical reporting and ideas on using AI well and getting better at agentic development. Each issue includes
+      source links, a “Why this matters” note, and a hands-on tool spotlight.</p>
+    <section class="issue">
+      <div class="date">Tuesday, December 15, 2026</div>
+      <h2><a href="./issues/2026-12-15.html">Close the loop before you widen the agent</a></h2>
+      <p>Today: inspectable harnesses, two-gate verification, typed decision calls, portability receipts, and Sakana
+        Code.</p><a href="./issues/2026-12-15.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Monday, December 14, 2026</div>
+      <h2><a href="./issues/2026-12-14.html">Do not confuse async with unattended</a></h2>
+      <p>Today: explicit async state, hostile instructions, authority-preserving portability, review surfaces, and
+        Proton Lumo Code.</p><a href="./issues/2026-12-14.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Saturday, December 12, 2026 · Weekly recap</div>
+      <h2><a href="./issues/2026-12-12-weekly-recap.html">Make agent execution accountable</a></h2>
+      <p>This week: agent misuse, asynchronous tools, model routing, programmatic tool calls, and Proton Lumo Code.</p>
+      <a href="./issues/2026-12-12-weekly-recap.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Friday, December 11, 2026</div>
+      <h2><a href="./issues/2026-12-11.html">Declare the boundary before you scale</a></h2>
+      <p>Today: portable agent workloads, persistent lifecycle controls, reviewable cloud runs, least-privilege
+        collaboration surfaces, and Google AX.</p><a href="./issues/2026-12-11.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Thursday, December 10, 2026</div>
+      <h2><a href="./issues/2026-12-10.html">Make agent execution inspectable</a></h2>
+      <p>Today: reviewable cloud runs, federated trust metadata, database permission levels, upgrade regression tests,
+        and Codex CLI 0.175.0.</p><a href="./issues/2026-12-10.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Wednesday, December 9, 2026</div>
+      <h2><a href="./issues/2026-12-09.html">Treat agent tools like a supply chain</a></h2>
+      <p>Today: AI component provenance, cross-cloud agent inventory, model deprecations, configuration security, and
+        the Eclipse AI Registry.</p><a href="./issues/2026-12-09.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Tuesday, December 8, 2026</div>
+      <h2><a href="./issues/2026-12-08.html">Make agent control a first-class interface</a></h2>
+      <p>Today: steerable long-running agents, typed outputs, external policy enforcement, repository-level security
+        validation, and Vercel AI SDK 7.1.</p><a href="./issues/2026-12-08.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Monday, December 7, 2026</div>
+      <h2><a href="./issues/2026-12-07.html">Give coding agents scoped authority</a></h2>
+      <p>Today: ambient credentials, minimal harnesses, MCP filesystem boundaries, team-owned agent identities, and AWS
+        Credential Daemon.</p><a href="./issues/2026-12-07.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Saturday, December 5, 2026 · Weekly recap</div>
+      <h2><a href="./issues/2026-12-05-weekly-recap.html">Make trust a property of the workflow</a></h2>
+      <p>This week: sandbox credential security, human verification, durable agent workflows, and Copilot dependency
+        scans.</p><a href="./issues/2026-12-05-weekly-recap.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Friday, December 4, 2026</div>
+      <h2><a href="./issues/2026-12-04.html">Give long-running agents a steering wheel</a></h2>
+      <p>Today: mid-run control, durable traces, independent review, local-agent security boundaries, portable
+        harnesses, and Vercel AI SDK 7.1.</p><a href="./issues/2026-12-04.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Thursday, December 3, 2026</div>
+      <h2><a href="./issues/2026-12-03.html">Put verification on the delivery path</a></h2>
+      <p>Today: deterministic guardrails, model economics, managed agents, private-network boundaries, repository-wide
+        security review, and Vercel Security Review Deep Scans.</p><a href="./issues/2026-12-03.html">Read the full
+        article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Wednesday, December 2, 2026</div>
+      <h2><a href="./issues/2026-12-02.html">Make context selective and behavior measurable</a></h2>
+      <p>Today: file slicing, repeatable evals, portable harnesses, visual feedback, and security cases that test
+        denial—not just success.</p><a href="./issues/2026-12-02.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Tuesday, December 1, 2026</div>
+      <h2><a href="./issues/2026-12-01.html">Move agents from code generation to controlled delivery</a></h2>
+      <p>Today: connected cloud sessions, budgeted background work, model-selection evals, review ownership, and GitHub
+        Copilot’s connected cloud experience.</p><a href="./issues/2026-12-01.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Monday, November 30, 2026</div>
+      <h2><a href="./issues/2026-11-30.html">Make the agent’s context lazy and reviewable</a></h2>
+      <p>Today: MCP skills and long-running tasks, Cloudflare Search for Agents, Pydantic Pax, Claude Ship, and
+        reviewable agent receipts.</p><a href="./issues/2026-11-30.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Saturday, November 21, 2026 · Weekly recap</div>
+      <h2><a href="./issues/2026-11-21-weekly-recap.html">Measure the work, not the agent</a></h2>
+      <p>This week: MAI Code 2, GitHub Event Streams, agent dependency security, delivery economics, and GitHub CLI
+        2.105.0.</p><a href="./issues/2026-11-21-weekly-recap.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Friday, November 20, 2026</div>
+      <h2><a href="./issues/2026-11-20.html">Make agent quality repeatable</a></h2>
+      <p>Today: Copilot Evals, agent-aware secret scanning, background-work budgets, session-aware infrastructure, and
+        explicit MCP identities.</p><a href="./issues/2026-11-20.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Thursday, November 19, 2026</div>
+      <h2><a href="./issues/2026-11-19.html">Replace polling with events</a></h2>
+      <p>Today: GitHub Event Streams, event-shaped handoffs, adaptive review effort, MCP trust boundaries, and GitHub
+        CLI 2.105.0.</p><a href="./issues/2026-11-19.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Wednesday, November 18, 2026</div>
+      <h2><a href="./issues/2026-11-18.html">Bound the mission, then measure the outcome</a></h2>
+      <p>Today: Replit Missions, budgeted agent swarms, approval gates, model fallbacks, and outcome-based evaluation.
+      </p><a href="./issues/2026-11-18.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Tuesday, November 17, 2026</div>
+      <h2><a href="./issues/2026-11-17.html">Make the handoff the unit of agentic work</a></h2>
+      <p>Today: reviewable agent handoffs, changing model surfaces, durable recovery, model-upgrade evals, and security
+        evidence.</p><a href="./issues/2026-11-17.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Monday, November 16, 2026</div>
+      <h2><a href="./issues/2026-11-16.html">Give agents a local test bench</a></h2>
+      <p>Today: AWS Emulator, agent-ready local feedback, A2UI 1.0, portable skills, and routing by cost per solved
+        task.</p><a href="./issues/2026-11-16.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Saturday, November 14, 2026 · Weekly recap</div>
+      <h2><a href="./issues/2026-11-14-weekly-recap.html">Better agents need better boundaries</a></h2>
+      <p>This week: Gemini 4 Carbon, Visual Studio Copilot's new engine, AWS AgentCore Web Search API, and practical
+        permission boundaries for coding agents.</p><a href="./issues/2026-11-14-weekly-recap.html">Read the full
+        article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Friday, November 13, 2026</div>
+      <h2><a href="./issues/2026-11-13.html">Treat agent skills like software</a></h2>
+      <p>Today: versioned agent skills, governed MCP, lifecycle evaluation, trace anomaly detection, and the AgentCore
+        Web Search API.</p><a href="./issues/2026-11-13.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Thursday, November 12, 2026</div>
+      <h2><a href="./issues/2026-11-12.html">Give agents a local feedback loop</a></h2>
+      <p>Today: AWS Emulator, portable agent evaluation, A2UI 1.0, vendor-neutral skills, and workflow-log secret
+        scanning.</p><a href="./issues/2026-11-12.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Wednesday, November 11, 2026</div>
+      <h2><a href="./issues/2026-11-11.html">Give long-horizon agents a stopping rule</a></h2>
+      <p>Today: Gemini 4 Carbon, sandboxed agent infrastructure, deterministic workflows as tools, and explicit stopping
+        rules for longer autonomous loops.</p><a href="./issues/2026-11-11.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Tuesday, November 10, 2026</div>
+      <h2><a href="./issues/2026-11-10.html">Make agent access explicit</a></h2>
+      <p>Today: Google’s MCP OAuth deadline, AWS AgentCore’s governed web search, typed tool contracts, and a practical
+        access review for agentic systems.</p><a href="./issues/2026-11-10.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Monday, November 9, 2026</div>
+      <h2><a href="./issues/2026-11-09.html">Give every agent a reviewable handoff</a></h2>
+      <p>Today: chat-to-code attribution, measurable review outcomes, multi-agent handoffs, security receipts, and
+        Perplexity Teammates.</p><a href="./issues/2026-11-09.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Saturday, November 7, 2026 · Weekly recap</div>
+      <h2><a href="./issues/2026-11-07-weekly-recap.html">Agents need a reviewable home</a></h2>
+      <p>This week: Codex review tooling, governed data-agent workflows, Conductor’s shutdown timeline, and a portable
+        review receipt.</p><a href="./issues/2026-11-07-weekly-recap.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Friday, November 6, 2026</div>
+      <h2><a href="./issues/2026-11-06.html">Put authorization in the test suite</a></h2>
+      <p>Today: GPT-6 Cyber, authorization-boundary tests, Copilot model retirement, and independent security checks.
+      </p><a href="./issues/2026-11-06.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Thursday, November 5, 2026</div>
+      <h2><a href="./issues/2026-11-05.html">One harness, explicit tradeoffs</a></h2>
+      <p>Today: model-independent task contracts, risk-based routing, whole-loop cost, reversible provider changes, and
+        Fireworks Nexus Desktop.</p><a href="./issues/2026-11-05.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Wednesday, November 4, 2026</div>
+      <h2><a href="./issues/2026-11-04.html">Give agents the context they can act on</a></h2>
+      <p>Today: delivery context packets, risk-based effort, review-queue metrics, inspectable context boundaries, and
+        LinearB Agentic Studio.</p><a href="./issues/2026-11-04.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Tuesday, November 3, 2026</div>
+      <h2><a href="./issues/2026-11-03.html">Make failure a first-class tool result</a></h2>
+      <p>Today: fail-closed defaults, network-side-effect checks, blocking hooks, scheduled-agent receipts, and Claude
+        Code v2.1.317.</p><a href="./issues/2026-11-03.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Monday, November 2, 2026</div>
+      <h2><a href="./issues/2026-11-02.html">Make the agent’s defaults visible</a></h2>
+      <p>Today: checked-in policies, explicit subagent budgets, recovery-path tests, policy review, and Claude Code
+        v2.1.316.</p><a href="./issues/2026-11-02.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Saturday, October 31, 2026 · Weekly recap</div>
+      <h2><a href="./issues/2026-10-31-weekly-recap.html">Make agent work reviewable by construction</a></h2>
+      <p>This week: model-routing agents, Markdown-defined workflows, terminal and screen interfaces, and the handoff
+        artifacts that make autonomous work trustworthy.</p><a href="./issues/2026-10-31-weekly-recap.html">Read the
+        full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Friday, October 30, 2026</div>
+      <h2><a href="./issues/2026-10-30.html">Build the agent as a software project</a></h2>
+      <p>Today: versioned agent behavior, typed tools, eval fixtures, deployment trust boundaries, and Cursor’s Agent
+        SDK.</p><a href="./issues/2026-10-30.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Thursday, October 29, 2026</div>
+      <h2><a href="./issues/2026-10-29.html">Turn agent work into a reviewable workflow</a></h2>
+      <p>Today: Markdown-first orchestration, draft outputs, event-context injection, evaluation fixtures, and GitHub
+        Agentic Workflows.</p><a href="./issues/2026-10-29.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Wednesday, October 28, 2026</div>
+      <h2><a href="./issues/2026-10-28.html">Permission is part of the agent</a></h2>
+      <p>Today: permission as a control surface, capability inventories, model-assisted approvals, regression tests, and
+        GitHub Copilot Assisted permissions.</p><a href="./issues/2026-10-28.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Tuesday, October 27, 2026</div>
+      <h2><a href="./issues/2026-10-27.html">Make the maintainer part of the agent loop</a></h2>
+      <p>Today: measuring the review queue, executable contribution contracts, accountable AI assistance, lifecycle
+        permissions, and GitLab’s GA MCP server.</p><a href="./issues/2026-10-27.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Monday, October 26, 2026</div>
+      <h2><a href="./issues/2026-10-26.html">Put the model where the work is</a></h2>
+      <p>Today: domain-specialized models, deployment boundaries, end-to-end evaluation, governed tools, and Cadence
+        Maestro.</p><a href="./issues/2026-10-26.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Saturday, October 24, 2026 · Weekly recap</div>
+      <h2><a href="./issues/2026-10-24-weekly-recap.html">Build the boundary around the agent</a></h2>
+      <p>This week: open agent standards, sandboxed execution, agent persistence under warning, and the shrinking patch
+        clock for AI-discovered vulnerabilities.</p><a href="./issues/2026-10-24-weekly-recap.html">Read the full
+        article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Friday, October 23, 2026</div>
+      <h2><a href="./issues/2026-10-23.html">The response window is shrinking</a></h2>
+      <p>Today: AI-discovered vulnerabilities, evidence-shaped handoffs, coordinated repair, and OpenAI’s Patch the
+        Planet initiative.</p><a href="./issues/2026-10-23.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Thursday, October 22, 2026</div>
+      <h2><a href="./issues/2026-10-22.html">Choose the workflow before the agent</a></h2>
+      <p>Today: Claude Duet, use-case selection, measurable baselines, bounded agent budgets, and the OpenAI Agents API.
+      </p><a href="./issues/2026-10-22.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Wednesday, October 21, 2026</div>
+      <h2><a href="./issues/2026-10-21.html">Put monitoring out of reach</a></h2>
+      <p>Today: agent monitoring failures, trace-based containment, enforceable runtime boundaries, and NVIDIA
+        OpenShell.</p><a href="./issues/2026-10-21.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Tuesday, October 20, 2026</div>
+      <h2><a href="./issues/2026-10-20.html">Portability is an agent feature</a></h2>
+      <p>Today: TorchNeuron, backend-neutral agent contracts, cross-runtime acceptance tests, accountable AI
+        contributions, and full-loop cost measurement.</p><a href="./issues/2026-10-20.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Monday, October 19, 2026</div>
+      <h2><a href="./issues/2026-10-19.html">A finding is not a gate</a></h2>
+      <p>Today: autonomous attack economics, enforceable security decisions, model-deprecation drills, and GitHub’s
+        newly general-available AI Scan for pull requests.</p><a href="./issues/2026-10-19.html">Read the full article
+        →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Saturday, October 17, 2026 · Weekly recap</div>
+      <h2><a href="./issues/2026-10-17-weekly-recap.html">Design agents for evidence, not just autonomy</a></h2>
+      <p>This week: Gemini 4 Argon, agent lifecycle controls, autonomous-intrusion risk, and a practical shift from raw
+        model output to evidence-shaped engineering.</p><a href="./issues/2026-10-17-weekly-recap-2.html">Read the full
+        article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Friday, October 16, 2026</div>
+      <h2><a href="./issues/2026-10-16.html">Put the boundary outside the model</a></h2>
+      <p>Today’s disclosures show why test agents need real containment; this edition covers escape-resistant
+        evaluation, prompt-injection testing, independent review, and Microsoft Execution Containers.</p><a
+        href="./issues/2026-10-16.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Thursday, October 15, 2026</div>
+      <h2><a href="./issues/2026-10-15.html">Scale the workflow, contain the blast radius</a></h2>
+      <p>Claude’s dynamic workflows raise the ceiling for multi-agent work; today’s edition focuses on budgets,
+        permissions, prompt-injection resilience, and reproducible automation.</p><a
+        href="./issues/2026-10-15.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Wednesday, October 14, 2026</div>
+      <h2><a href="./issues/2026-10-14.html">Faster models, smarter review</a></h2>
+      <p>Gemini 4 Argon raises the ceiling for agentic coding; today’s edition focuses on repository-level evaluation,
+        review capacity, and preventing knowledge debt.</p><a href="./issues/2026-10-14.html">Read the full article
+        →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Tuesday, October 13, 2026</div>
+      <h2><a href="./issues/2026-10-13.html">Better boundaries for better agents</a></h2>
+      <p>Today’s edition covers safer agent permissions, visible handoffs, project-level instructions, and GitHub
+        Copilot’s new October controls.</p><a href="./issues/2026-10-13.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Monday, October 12, 2026</div>
+      <h2><a href="./issues/2026-10-12.html">More code, longer queues: learning to work with agents</a></h2>
+      <p>Today’s edition pairs new evidence on developer workflows with Meta’s Muse Wonder launch and a practical agent
+        handoff to try next.</p><a href="./issues/2026-10-12.html">Read the full article →</a>
+    </section>
+    <section class="issue">
+      <div class="date">Saturday, October 10, 2026 · Weekly recap</div>
+      <h2><a href="./issues/2026-10-10-weekly-recap.html">When agents work, the process behind the delegation
+          matters</a></h2>
+      <p>This week’s research and product releases point to a more deliberate way to supervise coding agents, choose
+        models, and turn handoffs into repeatable engineering practice.</p><a
+        href="./issues/2026-10-10-weekly-recap.html">Read the full article →</a>
+    </section>
+    <footer>Issues are published as public webpages. Reporting links lead to original sources.</footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      if (!button) return;
+      const key = "all-things-ai-dev-theme";
+      const sync = () => {
+        const dark = root.dataset.theme === "dark";
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        button.setAttribute("aria-pressed", String(dark));
+      };
+      sync();
+      button.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try {localStorage.setItem(key, next);} catch { }
+        sync();
+      });
+    })();
+  </script>
+</body>
+
+</html>
