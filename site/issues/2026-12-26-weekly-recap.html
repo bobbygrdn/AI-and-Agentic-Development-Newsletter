@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Trust the boundary, not the leaderboard | All Things AI Dev Newsletter</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = "all-things-ai-dev-theme";
+      const stored = (() => {try {return localStorage.getItem(key);} catch {return null;} })();
+      const initial = stored === "dark" || stored === "light" ? stored
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.dataset.theme = initial;
+    })();
+  </script>
+  <style>
+    :root {
+      --ink: #202b35;
+      --muted: #62717b;
+      --paper: #fbfaf6;
+      --line: #ddd9cf;
+      --accent: #a33d25;
+      --blue: #31586b
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #e9e6df;
+      color: var(--ink);
+      font: 17px/1.7 Georgia, "Times New Roman", serif
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 32px auto;
+      background: var(--paper);
+      padding: clamp(24px, 6vw, 72px);
+      box-shadow: 0 12px 40px #24313a19
+    }
+
+    .eyebrow {
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent)
+    }
+
+    h1 {
+      font: 800 clamp(36px, 7vw, 62px)/1 Arial, sans-serif;
+      letter-spacing: -.055em;
+      margin: 18px 0
+    }
+
+    p {
+      color: #43515b;
+      max-width: 680px
+    }
+
+    .issue {
+      border-top: 1px solid var(--line);
+      padding: 24px 0
+    }
+
+    .issue h2 {
+      font: 700 28px/1.15 Georgia, serif;
+      margin: 0 0 10px
+    }
+
+    .issue a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px
+    }
+
+    .date {
+      font: 700 11px Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted)
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      color: var(--muted);
+      font: 12px Arial, sans-serif
+    }
+
+    @media(max-width:600px) {
+      body {
+        background: var(--paper)
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #edf0f1;
+      --muted: #b3bdc4;
+      --paper: #1e2225;
+      --line: #3c4348;
+      --accent: #ef9d7e;
+      --blue: #9dcde0
+    }
+
+    :root[data-theme="dark"] body {
+      background: #101315;
+      color: var(--ink)
+    }
+
+    :root[data-theme="dark"] p {
+      color: #d2d9dd
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 12px;
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: .03em;
+      text-transform: none;
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent)
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px
+    }
+
+    @media(max-width:600px) {
+      .topbar {
+        align-items: flex-start
+      }
+
+      .theme-toggle {
+        padding: 7px 10px
+      }
+    }
+  article h2{font:700 28px/1.2 Georgia,serif;margin-top:32px} article a,.back{color:var(--blue);overflow-wrap:anywhere} article li{margin-bottom:8px} .why{border-left:3px solid var(--accent);padding-left:14px} </style>
+</head>
+
+<body><main class="page">    <div class="topbar">
+      <div class="eyebrow">All Things AI Dev · Weekly recap</div><button class="theme-toggle" id="theme-toggle"
+        type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+    </div>
+<a class="back" href="../index.html">← Back to all issues</a><article><header><p class="date">Saturday, December 26, 2026 · December 21–25</p><h1>Trust the boundary, not the leaderboard</h1><p>Better models and more agent automation arrived this holiday week, alongside a reminder that the components we delegate to can themselves be hostile. The engineering opportunity is to make permissions, evidence and cost measurable rather than trusting popularity or capability.</p></header>
+<section class="issue"><h2>1. Agent skills are executable dependencies</h2><p>On December 21, JFrog researchers disclosed a campaign that used thousands of deceptive skills and inflated popularity signals to distribute malware. Their December 24 update reported no new malicious listings at that point, but previously affected machines could remain compromised. Treat skill instructions and bundled scripts as untrusted code. Pin reviewed revisions, restrict network access and keep credentials outside the agent environment. If exposure is suspected, isolate the machine and follow incident response procedures, including credential rotation from a clean device.</p><p class="why"><strong>Why this matters:</strong> A popular skill can turn a trusted coding assistant into a supply-chain entry point.</p><p><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog research and incident updates</a></p></section>
+<section class="issue"><h2>2. Model upgrades deserve regression tests</h2><p>Anthropic introduced Claude Opus 5.6 and Sonnet 5.6 on December 21, reporting improvements in coding and visual reasoning without raising their respective per-token prices. Thinking is now mandatory on both models. Before migrating, replay representative tasks with fixed acceptance tests, compare actual token consumption and latency, and check whether safeguards interfere with legitimate workflows. Equal token prices do not guarantee equal task costs.</p><p class="why"><strong>Why this matters:</strong> A model upgrade changes behavior even when its API price stays unchanged.</p><p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic release</a> · <a href="https://www.anthropic.com/system-cards">System cards</a></p></section>
+<section class="issue"><h2>3. Security work is becoming a major agent workload</h2><p>The Wall Street Journal reported this week that Cognition is expanding its Asia-Pacific operations and prioritizing security, with the company reporting substantial use of Devin for security tasks. These are company-reported adoption signals, not independent evidence of successful remediation. Track confirmed findings, false positives, time to remediation and regression rates rather than scan volume.</p><p class="why"><strong>Why this matters:</strong> More automated findings are useful only if teams can validate and resolve them.</p><p><a href="https://www.wsj.com/tech/cognition-to-triple-asia-pacific-head-count-as-it-bets-on-ai-coding-demand-8b45763a">Wall Street Journal reporting</a></p></section>
+<section class="issue"><h2>4. Persistent agents change engineering ownership</h2><p>Business Insider's December 23 reporting on Amazon describes the internal adoption of Kiro Crew and a shift toward engineers defining rules and supervising automated work. Persistent context can reduce repeated setup, but it also creates another stateful system to maintain. Define retention, access controls, handoff records and a named human owner for each workflow. Test whether stale memory changes results.</p><p class="why"><strong>Why this matters:</strong> Delegation does not eliminate responsibility; it changes where engineers exercise it.</p><p><a href="https://www.businessinsider.com/amazon-ai-reset-career-ladder-software-engineers-2026-12">Business Insider reporting</a></p></section>
+<section class="issue"><p class="eyebrow">Tool spotlight · December 23 project write-up</p><h2>Kyverno Assistant: automate facts, delegate judgment carefully</h2><p>The Kyverno project describes an open-source maintainer assistant that analyzes pull request relationships and helps prioritize review work. It was built to reduce maintainer overload, using conventional code to gather evidence and an agent to help rank work. NVIDIA OpenShell supplies an external policy boundary; the project reports that merge attempts are blocked.</p><h3>Try it safely</h3><ol><li>Read the <a href="https://github.com/kyverno/assistant">project repository</a> and inspect the installation script before running it. Pin a reviewed revision instead of executing a remote script blindly.</li><li>Use a disposable environment with Docker and a test repository. Follow the project's setup instructions for OpenShell and your supported model provider.</li><li>Give it a handful of overlapping pull requests and compare its proposed review order against your own dependency analysis.</li><li>Verify that unauthorized merge operations are denied and that logs are available outside the sandbox. Keep final decisions human-owned.</li></ol><p>Provider access may incur charges. The project's reported controls are not a universal security guarantee; review policies and credentials for your own deployment. This is a newly documented project workflow, not a claim that its first release occurred this week.</p><p class="why"><strong>Why this matters:</strong> Deterministic evidence gathering and externally enforced permissions make agent recommendations easier to audit.</p><p><a href="https://www.cncf.io/blog/2026/12/23/fighting-maintainer-fatigue-in-kyverno-automation-first-ai-second-and-an-openshell-sandbox-around-it-all/">CNCF project write-up and setup instructions</a></p></section>
+<section class="issue"><h2>Weekend exercise: audit one delegation boundary</h2><ol><li>Design: select a small repository task and write acceptance criteria, permitted tools and forbidden side effects.</li><li>Generate: run an agent with a reviewed skill and minimal credentials; record cost and elapsed time.</li><li>Test: independently run acceptance tests and attempt a harmless prohibited operation in the disposable environment.</li><li>Polish: remove unnecessary permissions, document the results and compare total review and rework time against a manual baseline.</li></ol><p>Takeaway: keep the model replaceable, the evidence inspectable and the authority enforceable outside the model.</p></section></article><footer>All Things AI Dev Newsletter · Sources linked inline. Editorial recommendations are distinct from reported findings.</footer></main>  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      if (!button) return;
+      const key = "all-things-ai-dev-theme";
+      const sync = () => {
+        const dark = root.dataset.theme === "dark";
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        button.setAttribute("aria-pressed", String(dark));
+      };
+      sync();
+      button.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try {localStorage.setItem(key, next);} catch { }
+        sync();
+      });
+    })();
+  </script>
+</body>
+
+</html>
