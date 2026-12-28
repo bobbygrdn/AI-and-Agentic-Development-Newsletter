@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>The harness is the product surface | All Things AI Dev Newsletter</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = "all-things-ai-dev-theme";
+      const stored = (() => {try {return localStorage.getItem(key);} catch {return null;} })();
+      const initial = stored === "dark" || stored === "light" ? stored
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.dataset.theme = initial;
+    })();
+  </script>
+  <style>
+    :root { --ink:#202b35; --muted:#62717b; --paper:#fbfaf6; --line:#ddd9cf; --accent:#a33d25; --blue:#31586b }
+    * { box-sizing:border-box }
+    body { margin:0; background:#e9e6df; color:var(--ink); font:17px/1.7 Georgia,"Times New Roman",serif }
+    .page { max-width:900px; margin:32px auto; background:var(--paper); padding:clamp(24px,6vw,72px); box-shadow:0 12px 40px #24313a19 }
+    .eyebrow { font:700 11px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--accent) }
+    h1 { font:800 clamp(36px,7vw,62px)/1 Arial,sans-serif; letter-spacing:-.055em; margin:18px 0 }
+    p { color:#43515b; max-width:680px }
+    .issue { border-top:1px solid var(--line); padding:24px 0 }
+    article h2 { font:700 28px/1.2 Georgia,serif; margin-top:32px }
+    article h3 { font:700 20px/1.25 Georgia,serif; margin-top:24px }
+    article a,.back { color:var(--blue); overflow-wrap:anywhere }
+    article li { margin-bottom:8px }
+    .why { border-left:3px solid var(--accent); padding-left:14px }
+    .date { font:700 11px Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--muted) }
+    footer { border-top:1px solid var(--line); padding-top:18px; color:var(--muted); font:12px Arial,sans-serif }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px }
+    .theme-toggle { appearance:none; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--ink); padding:8px 12px; font:700 11px Arial,sans-serif; cursor:pointer }
+    @media(max-width:600px) { body{background:var(--paper)} .page{margin:0;box-shadow:none} }
+    :root[data-theme="dark"] { color-scheme:dark; --ink:#edf0f1; --muted:#b3bdc4; --paper:#1e2225; --line:#3c4348; --accent:#ef9d7e; --blue:#9dcde0 }
+    :root[data-theme="dark"] body { background:#101315; color:var(--ink) }
+    :root[data-theme="dark"] p { color:#d2d9dd }
+  </style>
+</head>
+
+<body><main class="page">
+  <div class="topbar"><div class="eyebrow">All Things AI Dev · Daily</div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button></div>
+  <a class="back" href="../index.html">← Back to all issues</a>
+  <article>
+    <header>
+      <p class="date">Monday, December 28, 2026</p>
+      <h1>The harness is the product surface</h1>
+      <p>The model still matters, but the practical frontier for agentic development is moving outward: workspaces, sandboxes, durable state, context management, traces, and policy enforcement. If those parts are weak, a more capable model mostly gives you a faster way to create an unreviewable system.</p>
+    </header>
+
+    <section class="issue">
+      <h2>1. Agent frameworks are becoming operating environments</h2>
+      <p>Pydantic announced version 1.0 of its AI Harness and Pax terminal agent on December 22. The project describes a 100-plus-capability harness covering workspaces, file and shell tools, memory, sub-agents, context management, sandboxes, guardrails, and step persistence. Its documentation separates the model loop from the capabilities needed to keep a long-running task useful after the first successful tool call.</p>
+      <p class="why"><strong>Why this matters:</strong> The engineering differentiator is increasingly the environment that makes agent behavior durable, inspectable, and bounded.</p>
+      <p><a href="https://pydantic.dev/articles/pax-harness-1-0">Pydantic's 1.0 announcement</a> · <a href="https://pydantic.dev/docs/ai/harness/">Harness documentation</a></p>
+    </section>
+
+    <section class="issue">
+      <h2>2. Durability is not the same as autonomy</h2>
+      <p>OpenAI's Agents API describes the infrastructure needed for long-running agents: durable sessions, context compaction, tool use, subagents, environments, and intermediate results. Pydantic's release makes a similar point from the framework side. These capabilities let work survive a long run or a restart, but they do not tell you whether the task should continue, whether the state is still trustworthy, or whether a human must review the next action.</p>
+      <p>Define explicit stop conditions, checkpoint contents, retry limits, and a human-owned handoff before turning persistence on. A durable failure is still a failure; it is simply easier to resume.</p>
+      <p class="why"><strong>Why this matters:</strong> Recovery mechanics reduce operational fragility, but they do not replace judgment about scope or completion.</p>
+      <p><a href="https://openai.com/index/introducing-the-agents-api/">OpenAI Agents API</a> · <a href="https://pydantic.dev/articles/trustworthy-agent-primitives">Pydantic on trustworthy agent primitives</a></p>
+    </section>
+
+    <section class="issue">
+      <h2>3. Put the security boundary outside the model</h2>
+      <p>Microsoft's Execution Containers guidance is explicit: an agent cannot be its own security authority. Its proposed control model separates containment, identity, and manageability, with runtime policies limiting files, processes, network destinations, and other resources. The useful design principle is vendor-neutral: the model may propose an action, but an independent layer decides whether that action is permitted.</p>
+      <p>For a coding agent, start with a repository-only write scope, read-only access elsewhere, no production credentials, and an allowlist for network destinations. Exercise normal, edge, and failure paths before enforcing the policy. Record denied actions so the agent can explain what it could not do rather than silently changing strategy.</p>
+      <p class="why"><strong>Why this matters:</strong> Prompt instructions are not an access-control system; enforcement must survive a bad prompt, a compromised dependency, or a mistaken model decision.</p>
+      <p><a href="https://blogs.windows.com/windowsdeveloper/2026/10/07/microsoft-execution-containers-policy-driven-containment-for-ai-agents/">Microsoft Execution Containers: policy-driven containment</a> · <a href="https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/">Microsoft enterprise deployment guidance</a></p>
+    </section>
+
+    <section class="issue">
+      <h2>4. Model upgrades still need a delivery gate</h2>
+      <p>Anthropic's December 21 release of Claude Opus 5.6 and Sonnet 5.6 reports stronger coding and reasoning at the same per-token prices as their predecessors, while also describing conservative safeguards in several high-risk areas. That is a useful reminder that model changes affect behavior, policy responses, latency, and token usage—not just benchmark scores or list price.</p>
+      <p>Replay a fixed task set before changing a production default. Measure acceptance-test success, tool-call errors, refusal behavior, latency, token consumption, reviewer time, and regressions. Keep the previous model available until the new one passes the workflow-level gate.</p>
+      <p class="why"><strong>Why this matters:</strong> A cheaper or more capable model can still increase whole-loop cost if it creates more review and rework.</p>
+      <p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic's model release</a> · <a href="https://www.anthropic.com/system-cards">Anthropic system cards</a></p>
+    </section>
+
+    <section class="issue">
+      <p class="eyebrow">Tool spotlight · Pydantic AI Harness 1.0</p>
+      <h2>Pydantic AI Harness: build the control plane deliberately</h2>
+      <p>Pydantic AI Harness is a Python SDK for composing the pieces around an agent loop: workspaces, file and shell tools, memory, sub-agents, context management, sandboxes, guardrails, and persistence. Pax is the associated terminal agent. The 1.0 release is meaningful because it gives developers a stable starting point for experimenting with those capabilities rather than treating every long-running workflow as a custom pile of scripts.</p>
+      <h3>Try it safely</h3>
+      <ol>
+        <li>Read the <a href="https://pydantic.dev/docs/ai/harness/">official documentation</a> and pin the package version. Do not grant the first experiment access to a real home directory, cloud credentials, or production data.</li>
+        <li>Make a disposable repository and write a small task contract: allowed files, commands, network destinations, acceptance tests, maximum steps, and stop conditions.</li>
+        <li>Run one task with a sandbox and tracing enabled. Capture the plan, tool calls, retries, context compaction, cost, and final evidence.</li>
+        <li>Force a safe denial, such as an attempted write outside the repository. Confirm the boundary blocks the action and that the resulting trace makes the denial understandable.</li>
+        <li>Compare the harnessed run with a manual baseline. Count review and cleanup time, not only model time saved.</li>
+      </ol>
+      <p>The project supports multiple model providers and sandbox or durable-execution integrations, but the surrounding services still have their own pricing, availability, and security assumptions. “1.0” does not make a workflow safe by default. Read the capability documentation, inspect the permissions, pin dependencies, and keep final acceptance human-owned.</p>
+      <p class="why"><strong>Why this matters:</strong> A reusable harness makes the expensive parts of agentic engineering visible enough to test and improve.</p>
+      <p><a href="https://pydantic.dev/articles/pax-harness-1-0">Release announcement</a> · <a href="https://pypi.org/project/pydantic-ai-harness/1.0.0/">PyPI package and provenance</a> · <a href="https://github.com/pydantic/pydantic-ai">Source repository</a></p>
+    </section>
+
+    <section class="issue">
+      <h2>Today's practical exercise: test the harness, not the demo</h2>
+      <ol>
+        <li><strong>Design:</strong> choose a small repository task and define done, forbidden side effects, budget, and escalation points.</li>
+        <li><strong>Generate:</strong> run the agent in a disposable workspace with the smallest useful tool set.</li>
+        <li><strong>Test:</strong> verify the result independently, replay the acceptance tests, and attempt one prohibited action.</li>
+        <li><strong>Polish:</strong> inspect the trace, remove unused permissions, document the failure modes, and decide whether the workflow earned more autonomy.</li>
+      </ol>
+      <p><strong>Takeaways:</strong> Treat the harness as production software. Make state resumable but reviewable. Keep authority outside the model. Measure whole-loop cost, including verification and maintenance.</p>
+    </section>
+  </article>
+  <footer>All Things AI Dev Newsletter · Sources linked inline. Editorial recommendations are distinct from reported findings.</footer>
+</main>
+<script>
+  (() => {
+    const root=document.documentElement, button=document.getElementById("theme-toggle");
+    if (!button) return;
+    const key="all-things-ai-dev-theme";
+    const sync=()=>{const dark=root.dataset.theme==="dark";button.textContent=dark?"Light mode":"Dark mode";button.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");button.setAttribute("aria-pressed",String(dark));};
+    sync();
+    button.addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem(key,next);}catch{}sync();});
+  })();
+</script>
+</body>
+</html>
