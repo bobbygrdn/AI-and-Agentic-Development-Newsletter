@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Make agent work accountable from start to finish | All Things AI Dev Newsletter</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = "all-things-ai-dev-theme";
+      const stored = (() => {try {return localStorage.getItem(key);} catch {return null;} })();
+      const initial = stored === "dark" || stored === "light" ? stored
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.dataset.theme = initial;
+    })();
+  </script>
+  <style>
+    :root {
+      --ink: #202b35;
+      --muted: #62717b;
+      --paper: #fbfaf6;
+      --line: #ddd9cf;
+      --accent: #a33d25;
+      --blue: #31586b
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #e9e6df;
+      color: var(--ink);
+      font: 17px/1.7 Georgia, "Times New Roman", serif
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 32px auto;
+      background: var(--paper);
+      padding: clamp(24px, 6vw, 72px);
+      box-shadow: 0 12px 40px #24313a19
+    }
+
+    .eyebrow {
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent)
+    }
+
+    h1 {
+      font: 800 clamp(36px, 7vw, 62px)/1 Arial, sans-serif;
+      letter-spacing: -.055em;
+      margin: 18px 0
+    }
+
+    p {
+      color: #43515b;
+      max-width: 680px
+    }
+
+    .issue {
+      border-top: 1px solid var(--line);
+      padding: 24px 0
+    }
+
+    .issue h2 {
+      font: 700 28px/1.15 Georgia, serif;
+      margin: 0 0 10px
+    }
+
+    .issue a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px
+    }
+
+    .date {
+      font: 700 11px Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted)
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      color: var(--muted);
+      font: 12px Arial, sans-serif
+    }
+
+    @media(max-width:600px) {
+      body {
+        background: var(--paper)
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #edf0f1;
+      --muted: #b3bdc4;
+      --paper: #1e2225;
+      --line: #3c4348;
+      --accent: #ef9d7e;
+      --blue: #9dcde0
+    }
+
+    :root[data-theme="dark"] body {
+      background: #101315;
+      color: var(--ink)
+    }
+
+    :root[data-theme="dark"] p {
+      color: #d2d9dd
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 12px;
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: .03em;
+      text-transform: none;
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent)
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px
+    }
+
+    @media(max-width:600px) {
+      .topbar {
+        align-items: flex-start
+      }
+
+      .theme-toggle {
+        padding: 7px 10px
+      }
+    }
+  article h2{font:700 28px/1.2 Georgia,serif;margin-top:32px} article a,.back{color:var(--blue);overflow-wrap:anywhere} article li{margin-bottom:8px} .why{border-left:3px solid var(--accent);padding-left:14px} </style>
+</head>
+
+<body><main class="page">    <div class="topbar">
+      <div class="eyebrow">All Things AI Dev · Weekly recap</div><button class="theme-toggle" id="theme-toggle"
+        type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+    </div>
+<a class="back" href="../index.html">← Back to all issues</a><article><header><p class="date">Saturday, January 2, 2027 · December 28–January 1</p><h1>Make agent work accountable from start to finish</h1><p>The holiday week's releases and security disclosures point toward a practical resolution for 2027: treat agent execution as a measurable engineering process. Control what enters the environment, what survives a session, and who pays for the result.</p></header>
+<section class="issue"><h2>1. A sandbox is not a substitute for credential hygiene</h2><p>Reuters reported on December 29 that Google disclosed theft of proprietary code associated with two Gemini models from a testing environment. Google reported no evidence of access to customer or training data or model tampering; whether model weights were taken remains unclear. Separately, TechRadar reported on Mistral's disclosure of unauthorized access to Vibe customer sandboxes created November 3–4. The incidents are not established to be related. The lesson for developers is to keep test credentials scoped, short-lived and separate from production, and maintain an inventory of what each environment can access. For affected Vibe users, review the vendor notice and rotate potentially exposed credentials.</p><p class="why"><strong>Why this matters:</strong> Even isolated execution environments need independent identity controls and incident recovery plans.</p><p><a href="https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/">Reuters, December 29</a> · <a href="https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54">Financial Times</a> · <a href="https://www.techradar.com/pro/security/we-cannot-confirm-precisely-what-data-was-present-mistral-reveals-security-incident-hit-ai-vibe-sandboxes">TechRadar, December 29</a></p></section>
+<section class="issue"><h2>2. Agent infrastructure is becoming reusable</h2><p>PyPI records the December 28 release of Pydantic AI Harness 1.1.0, following its initial stable package release on December 23. The project's earlier launch article describes reusable sandbox, persistence, guardrail and subagent components. Rather than implementing every capability yourself, evaluate one component against a concrete requirement, such as resuming an interrupted read-only task. Pin dependencies and test recovery before relying on it. The package record confirms the new version, not the details of every change in it.</p><p class="why"><strong>Why this matters:</strong> Reusable infrastructure can reduce custom code, but its behavior still needs independent acceptance tests.</p><p><a href="https://pypi.org/project/pydantic-ai-harness/1.1.0/">Package release</a> · <a href="https://pydantic.dev/articles/pax-harness-1-0">Project architecture and rationale</a></p></section>
+<section class="issue"><h2>3. Review automation has a budget owner</h2><p>GitHub's previously announced billing change took effect December 30: eligible Business and Enterprise organizations without a saved choice now pay for licensed members' Copilot reviews through the repository-owning organization, subject to documented exceptions. Existing explicit choices remain. The holiday discount for eligible automatic Adaptive reviews also ended December 31. Check Copilot policy settings and compare January spending with December usage. Track AI credits, runner minutes, accepted findings and human review time together.</p><p class="why"><strong>Why this matters:</strong> A review can be technically useful while becoming more expensive through a change in billing defaults.</p><p><a href="https://blog.github.com/changelog/2026-11-26-copilot-code-review-billing-will-default-to-the-organization/">GitHub billing notice</a> · <a href="https://docs.github.com/en/site-policy/promotional-discount-terms/copilot-code-review-holiday-promotion-2026">Promotion terms</a></p></section>
+<section class="issue"><p class="eyebrow">Tool spotlight · December 29 release</p><h2>OpenCode 2.7.0: coordinate work without losing the thread</h2><p>OpenCode is an open-source coding agent for terminal and desktop workflows. Its December 29 update expands script-based orchestration: Code Mode can access permitted internal API endpoints, web retrieval moves into the same execution surface, and background tasks are better coordinated with subagent completion and context compaction. The practical purpose is to make multi-step work easier to coordinate without reporting completion prematurely.</p><h3>Try it safely</h3><ol><li>Use the <a href="https://opencode.ai/changelog/v2.7.0">official release notes</a> and your existing trusted installation channel to obtain version 2.7.0. Confirm the installed version before testing.</li><li>Open a disposable clone with no production credentials. Inspect the new opencode_api permission, webfetch permission and explore-agent execution settings; deny access that is not needed.</li><li>Ask the agent to inspect a small module and delegate two read-only investigations. Require a report with file references and explicit completion status for each task.</li><li>Compare the report against the repository yourself. Repeat with an interrupted background task and verify that unfinished work is not represented as complete.</li></ol><p>Model usage can incur provider charges. Persistent jobs consume resources and broader script permissions increase the consequences of mistakes. This exercise is a suggested evaluation, not a claim that it was executed by the newsletter.</p><p class="why"><strong>Why this matters:</strong> Reliable orchestration means tracking actual task completion, not merely trusting an agent's final message.</p><p><a href="https://opencode.ai/changelog/v2.7.0">Official release notes</a> · <a href="https://opencode.ai/press">Product overview</a></p></section>
+<section class="issue"><h2>Weekend exercise: establish a 2027 baseline</h2><ol><li>Design: define a small bug fix, acceptance tests, allowed tools and a spending limit.</li><li>Generation: delegate the patch in a disposable environment and record elapsed time, model cost and background work.</li><li>Testing: independently run the tests, inspect the diff and verify no unauthorized changes occurred.</li><li>Polish: simplify the patch and record human review, rework and maintenance implications. Compare against a manual baseline.</li></ol><p>Start the year with one reproducible measurement rather than a promise of productivity. The useful unit is a verified engineering outcome.</p></section></article><footer>All Things AI Dev Newsletter · Sources linked inline. Editorial recommendations are distinct from reported findings.</footer></main>  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      if (!button) return;
+      const key = "all-things-ai-dev-theme";
+      const sync = () => {
+        const dark = root.dataset.theme === "dark";
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        button.setAttribute("aria-pressed", String(dark));
+      };
+      sync();
+      button.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try {localStorage.setItem(key, next);} catch { }
+        sync();
+      });
+    })();
+  </script>
+</body>
+
+</html>
